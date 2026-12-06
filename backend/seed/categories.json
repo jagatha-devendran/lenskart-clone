@@ -1,0 +1,37 @@
+[
+  {
+    "id": 3361,
+    "name": "Contact Lenses",
+    "slug": "contact-lenses",
+    "parentId": null,
+    "pageType": "cat"
+  },
+  {
+    "id": 4062,
+    "name": "Sunglasses",
+    "slug": "sunglasses",
+    "parentId": null,
+    "pageType": "cat"
+  },
+  {
+    "id": 7267,
+    "name": "Eyeglasses",
+    "slug": "eyeglasses",
+    "parentId": null,
+    "pageType": "cat"
+  },
+  {
+    "id": 29334,
+    "name": "All Sunglasses Women",
+    "slug": "all-sunglasses-women",
+    "parentId": 4062,
+    "pageType": "cat"
+  },
+  {
+    "id": 34005,
+    "name": "Eyeglasses Listing",
+    "slug": "eyeglasses-listing",
+    "parentId": 7267,
+    "pageType": "cat"
+  }
+]

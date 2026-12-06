@@ -1,0 +1,149 @@
+[
+  {
+    "id": "59fc6701e4b0e569286ac018",
+    "name": "1.59 Index Blue Cut (Zero Power)",
+    "powerType": "zero_power",
+    "frameType": "full_rim",
+    "price": 0,
+    "mrp": 0,
+    "description": "Included with the frame",
+    "warrantyMonths": 12,
+    "features": [
+      "Anti-glare",
+      "UV protection"
+    ],
+    "isRecommended": true,
+    "position": 1
+  },
+  {
+    "id": "5a1c9e77e4b0e569286ac1f2",
+    "name": "1.60 Index Blue Cut + Anti-Glare",
+    "powerType": "single_vision",
+    "frameType": "full_rim",
+    "price": 1299,
+    "mrp": 1999,
+    "description": "Thinner lens for daily wear",
+    "warrantyMonths": 12,
+    "features": [
+      "Anti-glare",
+      "Scratch resistant",
+      "UV protection"
+    ],
+    "isRecommended": true,
+    "position": 2
+  },
+  {
+    "id": "5a1c9e77e4b0e569286ac1f3",
+    "name": "1.67 Ultra Thin Blue Cut",
+    "powerType": "single_vision",
+    "frameType": "full_rim",
+    "price": 2499,
+    "mrp": 3299,
+    "description": "Ultra-thin high-index lens",
+    "warrantyMonths": 12,
+    "features": [
+      "Ultra thin",
+      "Blue light block",
+      "Hydrophobic"
+    ],
+    "isRecommended": false,
+    "position": 3
+  },
+  {
+    "id": "5a1c9e77e4b0e569286ac1f4",
+    "name": "Digital Progressive Anti-Glare",
+    "powerType": "progressive",
+    "frameType": "full_rim",
+    "price": 3499,
+    "mrp": 4499,
+    "description": "Seamless near & distance vision",
+    "warrantyMonths": 12,
+    "features": [
+      "No visible line",
+      "Anti-glare",
+      "UV400"
+    ],
+    "isRecommended": true,
+    "position": 4
+  },
+  {
+    "id": "5a1c9e77e4b0e569286ac1f5",
+    "name": "Reading Anti-Glare Lens",
+    "powerType": "reading",
+    "frameType": "full_rim",
+    "price": 999,
+    "mrp": 1499,
+    "description": "Crisp near-vision clarity",
+    "warrantyMonths": 12,
+    "features": [
+      "Anti-glare",
+      "Scratch resistant"
+    ],
+    "isRecommended": true,
+    "position": 5
+  },
+  {
+    "id": "pkg-half-zero",
+    "name": "1.59 Index Blue Cut (Zero Power)",
+    "powerType": "zero_power",
+    "frameType": "half_rim",
+    "price": 0,
+    "mrp": 0,
+    "description": "Included with the frame",
+    "warrantyMonths": 12,
+    "features": [
+      "Anti-glare",
+      "UV protection"
+    ],
+    "isRecommended": true,
+    "position": 1
+  },
+  {
+    "id": "pkg-half-sv",
+    "name": "1.60 Polycarbonate Anti-Glare",
+    "powerType": "single_vision",
+    "frameType": "half_rim",
+    "price": 1499,
+    "mrp": 2199,
+    "description": "Impact-resistant for half-rim frames",
+    "warrantyMonths": 12,
+    "features": [
+      "Shatterproof",
+      "Anti-glare"
+    ],
+    "isRecommended": true,
+    "position": 2
+  },
+  {
+    "id": "pkg-rimless-zero",
+    "name": "1.59 Polycarbonate Zero Power",
+    "powerType": "zero_power",
+    "frameType": "rimless",
+    "price": 0,
+    "mrp": 0,
+    "description": "Included with the frame",
+    "warrantyMonths": 12,
+    "features": [
+      "Shatterproof",
+      "UV protection"
+    ],
+    "isRecommended": true,
+    "position": 1
+  },
+  {
+    "id": "pkg-rimless-sv",
+    "name": "1.61 High-Index Drill-Mount Lens",
+    "powerType": "single_vision",
+    "frameType": "rimless",
+    "price": 1999,
+    "mrp": 2699,
+    "description": "Engineered for rimless drilling",
+    "warrantyMonths": 12,
+    "features": [
+      "Crack-resistant",
+      "Blue cut"
+    ],
+    "isRecommended": true,
+    "position": 2
+  }
+]
