@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "moduleResolution": "bundler",
+    "target": "ESNext",
+    "module": "ESNext",
+    "checkJs": true
+  },
+  "include": ["src/**/*.js", "src/**/*.svelte"]
+}

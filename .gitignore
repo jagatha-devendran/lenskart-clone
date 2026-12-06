@@ -1,0 +1,96 @@
+# Build & Maven
+backend/target/
+**/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# Frontend / Node / Vite
+frontend/node_modules/
+frontend/dist/
+**/node_modules/
+**/dist/
+.vite/
+
+# Spring Boot boilerplate
+backend/HELP.md
+
+# STS / Eclipse
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+# IntelliJ IDEA
+**/.idea/
+*.iws
+*.iml
+*.ipr
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# VS Code
+.vscode/
+
+# Environment and Secrets
+.env
+.env.*
+*.env
+*.secret
+credentials.json
+client_secret*.json
+
+# Spring Boot Sensitive Configurations
+backend/src/main/resources/application.properties
+application.properties
+application-*.properties
+application-*.yml
+application-*.yaml
+!backend/src/main/resources/application.properties.example
+!application.properties.example
+
+# Keystores, Certificates, Private Keys
+*.pem
+*.key
+*.pkcs12
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.crt
+*.der
+
+# Local Databases & Dumps
+*.sqlite
+*.sqlite3
+*.db
+
+# Logs, Heap Dumps & Temp Files
+*.log
+logs/
+*.tmp
+*.bak
+*.swp
+*~
+*.hprof
+hs_err_pid*
+
+# OS Generated Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
