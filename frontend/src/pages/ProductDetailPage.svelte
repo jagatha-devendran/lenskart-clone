@@ -1,4 +1,5 @@
 <script>
+  import WishlistHeartIcon from '../components/WishlistHeartIcon.svelte';
   import { api } from '../lib/api.js';
   import { router } from '../lib/router.svelte.js';
   import { store } from '../lib/store.svelte.js';
@@ -214,7 +215,7 @@
               aria-label={saved ? 'Remove from Wishlist' : 'Add to Wishlist'}
               onclick={() => store.toggleWishlist(product.id)}
             >
-              <span class="material-symbols-outlined" class:filled={saved} aria-hidden="true">favorite</span>
+              <WishlistHeartIcon filled={saved} size={24} />
             </button>
           </div>
           <span class="micro-sub">

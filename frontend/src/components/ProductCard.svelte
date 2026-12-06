@@ -1,5 +1,6 @@
 <script>
   import ProductImage from './ProductImage.svelte';
+  import WishlistHeartIcon from './WishlistHeartIcon.svelte';
   import { router } from '../lib/router.svelte.js';
   import { store } from '../lib/store.svelte.js';
   import { formatInr } from '../lib/format.js';
@@ -10,17 +11,11 @@
 </script>
 
 <article class="product-card">
-  <button
-    type="button"
-    class="wishlist-btn"
-    class:active={saved}
-    aria-label={saved ? 'Remove from wishlist' : 'Save to wishlist'}
-    onclick={() => store.toggleWishlist(product.id)}
-  >
-    <span class="material-symbols-outlined heart-ic" class:filled={saved} aria-hidden="true">
-      favorite
+  {#if saved}
+    <span class="saved-indicator" aria-hidden="true">
+      <WishlistHeartIcon filled={true} size={14} />
     </span>
-  </button>
+  {/if}
 
   <a
     href={`/product/${product.id}`}
@@ -41,9 +36,21 @@
         <span class="oos-tag">OUT OF STOCK</span>
       {/if}
 
-      <div class="hover-bar" aria-hidden="true">
-        <span>Quick View</span>
-        <span class="material-symbols-outlined">arrow_forward</span>
+      <div class="hover-bar" data-product-card-hover-actions="true">
+        <button
+          type="button"
+          class="hover-wish-btn"
+          aria-label={saved ? 'Remove from wishlist' : 'Add to wishlist'}
+          aria-pressed={saved}
+          onclick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            store.toggleWishlist(product.id);
+          }}
+        >
+          <WishlistHeartIcon filled={saved} size={16} />
+          <span>{saved ? 'Wishlisted' : 'Wishlist'}</span>
+        </button>
       </div>
     </div>
 
@@ -92,28 +99,15 @@
     flex: 1;
     flex-direction: column;
   }
-  .wishlist-btn {
+  .saved-indicator {
     position: absolute;
-    top: 12px;
-    right: 12px;
+    top: 14px;
+    right: 14px;
     z-index: 3;
-    width: 34px;
-    height: 34px;
-    border: none;
-    background: rgba(255, 255, 255, 0.85);
-    border-radius: 9999px;
-    color: var(--lk-on-surface-variant);
-    display: grid;
-    place-items: center;
-    transition: color 120ms ease-out, background-color 120ms ease-out;
-  }
-  .wishlist-btn:hover,
-  .wishlist-btn.active {
-    color: var(--lk-error);
-    background: #ffffff;
-  }
-  .heart-ic {
-    font-size: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
   }
 
   .thumb-box {
@@ -150,27 +144,42 @@
   .hover-bar {
     position: absolute;
     inset: auto 0 0 0;
-    padding: 10px 16px;
-    background: rgba(255, 255, 255, 0.84);
+    z-index: 2;
+    height: 52px;
+    background: rgba(255, 255, 255, 0.8);
     backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
     border-top: 0.5px solid var(--lk-outline-variant);
+    border-bottom: 0.5px solid var(--lk-outline-variant);
+    display: flex;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(100%);
+    pointer-events: none;
+    transition: transform 250ms ease, opacity 250ms ease;
+  }
+  .product-card:hover .hover-bar,
+  .product-card:focus-within .hover-bar {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .hover-wish-btn {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: transparent;
+    padding: 0 20px;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
     font-size: 14px;
-    font-weight: 500;
-    color: var(--lk-on-surface);
-    opacity: 0;
-    transform: translateY(100%);
-    transition: transform 220ms ease, opacity 220ms ease;
-  }
-  .hover-bar .material-symbols-outlined {
-    font-size: 17px;
-  }
-  .product-card:hover .hover-bar {
-    opacity: 1;
-    transform: translateY(0);
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: -0.28px;
+    color: #080808;
+    cursor: pointer;
   }
 
   .card-footer {
@@ -219,9 +228,9 @@
   }
   .mrp {
     color: #9e9e9e;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 500;
-    line-height: 18px;
+    line-height: 16px;
   }
 
   .swatches {

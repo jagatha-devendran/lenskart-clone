@@ -87,9 +87,11 @@ body {
   font-family: var(--font-body);
   font-size: var(--fs-body-md);
   line-height: var(--lh-body-md);
+  font-feature-settings: 'case' on;
   color: var(--lk-on-surface);
   background: var(--lk-surface);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 a {

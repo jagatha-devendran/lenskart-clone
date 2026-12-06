@@ -1,6 +1,7 @@
 <script>
   import { router } from '../lib/router.svelte.js';
   import { store } from '../lib/store.svelte.js';
+  import WishlistHeartIcon from './WishlistHeartIcon.svelte';
 
   let activeMenu = $state(null);
   let eyewearTab = $state('buying-for');
@@ -142,7 +143,10 @@
 
     <div class="header-right">
       <button type="button" id="open-search-btn" class="search-trigger" onclick={() => { activeMenu = null; searchOpen = true; }}>
-        <span class="material-symbols-outlined icon-search" aria-hidden="true">search</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20L16.2 16.2" />
+        </svg>
         <span>Search</span>
       </button>
 
@@ -155,14 +159,19 @@
           else store.openAuthModal('login', () => goRoute('/wishlist'));
         }}
       >
-        <span class="material-symbols-outlined icon-hdr" class:filled={store.wishlistCount > 0} aria-hidden="true">favorite</span>
+        <WishlistHeartIcon allowFillWhenSaved={false} size={26} />
         {#if store.wishlistCount > 0}
           <span class="count-dot tabular-nums">{store.wishlistCount}</span>
         {/if}
       </button>
 
       <button type="button" aria-label="Shopping Cart" class="icon-btn" onclick={() => goRoute('/cart')}>
-        <span class="material-symbols-outlined icon-hdr" aria-hidden="true">shopping_cart</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M20.5625 20.125H9.97172C9.56189 20.1249 9.16508 19.981 8.85047 19.7184C8.53586 19.4558 8.32341 19.091 8.25016 18.6878L5.32984 2.625H2.625" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M10.0625 24.5C11.2706 24.5 12.25 23.5206 12.25 22.3125C12.25 21.1044 11.2706 20.125 10.0625 20.125C8.85438 20.125 7.875 21.1044 7.875 22.3125C7.875 23.5206 8.85438 24.5 10.0625 24.5Z" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M20.5625 24.5C21.7706 24.5 22.75 23.5206 22.75 22.3125C22.75 21.1044 21.7706 20.125 20.5625 20.125C19.3544 20.125 18.375 21.1044 18.375 22.3125C18.375 23.5206 19.3544 24.5 20.5625 24.5Z" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M7.71641 15.75H21.4484C21.8583 15.7499 22.2551 15.606 22.5697 15.3434C22.8843 15.0808 23.0967 14.716 23.17 14.3128L24.5 7H6.125" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
         {#if store.cartCount > 0}
           <span class="count-dot tabular-nums">{store.cartCount}</span>
         {/if}
@@ -182,7 +191,10 @@
             }
           }}
         >
-          <span class="material-symbols-outlined icon-hdr" aria-hidden="true">person</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M14 17.5C17.866 17.5 21 14.366 21 10.5C21 6.63401 17.866 3.5 14 3.5C10.134 3.5 7 6.63401 7 10.5C7 14.366 10.134 17.5 14 17.5Z" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M3.5 23.625C5.61859 19.9642 9.46641 17.5 14 17.5C18.5336 17.5 22.3814 19.9642 24.5 23.625" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
         </button>
 
         {#if store.isAuthenticated && accountOpen}
@@ -623,7 +635,8 @@
     padding: 8px 0;
     font-size: var(--fs-title-md);
     line-height: var(--lh-title-md);
-    font-weight: 500;
+    font-weight: 400;
+    letter-spacing: -0.02em;
     color: var(--lk-on-surface-variant);
     border-bottom: 2px solid transparent;
     transition: color 120ms ease-out, border-color 120ms ease-out;
@@ -660,12 +673,6 @@
   .search-trigger:hover {
     border-bottom-color: var(--lk-primary);
     color: var(--lk-on-surface);
-  }
-  .icon-search {
-    font-size: 21px;
-  }
-  .icon-hdr {
-    font-size: 26px;
   }
   .icon-btn {
     position: relative;
